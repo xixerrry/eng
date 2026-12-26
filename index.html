@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St. Claire’s Academy — GEPA Official Documents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #162B4D;
+      --navy-deep: #0E1E38;
+      --gold: #B89B5E;
+      --gold-soft: #DCC99C;
+      --ivory: #FAF8F3;
+      --ink: #1F2630;
+      --muted: #5C6675;
+      --emerald: #176645;
+      --emerald-bg: #E6F4EC;
+      --emerald-border: #9ACBB1;
+      --burgundy: #8E2430;
+      --burgundy-bg: #F9E9EB;
+      --burgundy-border: #D9A1A8;
+      --slate: #4A5B70;
+      --line: #D7D2C5;
+      --font-serif: "Cinzel", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(184, 155, 94, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 90%, rgba(22, 43, 77, 0.12), transparent 40%),
+        #E9E6DE;
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(22, 43, 77, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(14, 30, 56, 0.22);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar-brand strong {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--gold-soft);
+      display: block;
+    }
+
+    .toolbar-brand span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .seg-group .btn {
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .seg-group .btn:last-child {
+      border-right: none;
+    }
+
+    .seg-group .btn.active,
+    .btn.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    .btn-print {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-print:hover {
+      background: var(--ivory);
+    }
+
+    .hint-bar {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ================= CANVAS / STACK ================= */
+    .stage {
+      max-width: 960px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .doc-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .doc-wrapper.hidden {
+      display: none !important;
+    }
+
+    .doc-label {
+      align-self: flex-start;
+      margin-left: calc(50% - 410px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(22, 43, 77, 0.14);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    @media (max-width: 860px) {
+      .doc-label {
+        margin-left: 0;
+      }
+    }
+
+    .cut-frame {
+      padding: 0;
+      border: 1px dashed transparent;
+      border-radius: 4px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.show-cut-guides .cut-frame {
+      padding: 10px;
+      border-color: rgba(22, 43, 77, 0.45);
+      background: rgba(255, 255, 255, 0.45);
+      max-width: 842px;
+    }
+
+    /* ================= SHARED CARD THEME ================= */
+    .doc-card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      background-color: var(--ivory);
+      color: var(--ink);
+      overflow: hidden;
+      box-shadow:
+        0 18px 42px rgba(14, 30, 56, 0.18),
+        0 2px 6px rgba(14, 30, 56, 0.1);
+      border: 1.5px solid var(--navy);
+      padding: 5px;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .doc-card.pulse-highlight {
+      box-shadow:
+        0 0 0 4px rgba(184, 155, 94, 0.8),
+        0 22px 50px rgba(14, 30, 56, 0.28);
+    }
+
+    /* Double hairline inner gold frame */
+    .doc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--ivory);
+      /* Ultra-subtle guilloché security micro-pattern */
+      background-image:
+        repeating-radial-gradient(circle at 0 0, transparent 0, transparent 14px, rgba(184, 155, 94, 0.055) 14.5px, transparent 15.5px),
+        repeating-radial-gradient(circle at 100% 100%, transparent 0, transparent 14px, rgba(22, 43, 77, 0.032) 14.5px, transparent 15.5px),
+        linear-gradient(120deg, rgba(184, 155, 94, 0.04) 0%, transparent 45%, rgba(22, 43, 77, 0.035) 100%);
+      overflow: hidden;
+    }
+
+    /* Delicate diagonal repeating watermark text */
+    .security-watermark {
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 28px 46px;
+      transform: rotate(-20deg);
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: rgba(22, 43, 77, 0.032);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* Ornamental corner ticks */
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--gold);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .corner.tl { top: 4px; left: 4px; border-right: none; border-bottom: none; }
+    .corner.tr { top: 4px; right: 4px; border-left: none; border-bottom: none; }
+    .corner.bl { bottom: 4px; left: 4px; border-right: none; border-top: none; }
+    .corner.br { bottom: 4px; right: 4px; border-left: none; border-top: none; }
+
+    /* Shared header bar */
+    .doc-header {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #fff;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2.5px solid var(--gold);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .crest-slot {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .brand-title.ticket-title {
+      font-size: 17px;
+      letter-spacing: 0.055em;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .ref-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Footer bar */
+    .doc-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding: 10px 26px;
+      border-top: 1px solid rgba(184, 155, 94, 0.5);
+      background: rgba(22, 43, 77, 0.035);
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ================= CARD 1: ELIGIBILITY NOTICE (3:2) ================= */
+    .card-eligibility {
+      aspect-ratio: 3 / 2;
+    }
+
+    .elig-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 44px 18px;
+      gap: 10px;
+    }
+
+    .elig-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .title-rule-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+      max-width: 580px;
+      margin: 4px 0 8px;
+    }
+
+    .title-rule-wrap::before,
+    .title-rule-wrap::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .title-rule-wrap::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .elig-main-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .elig-congrats {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-top: 2px;
+    }
+
+    .elig-copy {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: #2B333F;
+      max-width: 590px;
+    }
+
+    .elig-dates {
+      margin-top: 4px;
+      padding: 12px 24px;
+      background: #FFFFFF;
+      border: 1px solid rgba(184, 155, 94, 0.65);
+      border-left: 3.5px solid var(--navy);
+      border-right: 3.5px solid var(--navy);
+      border-radius: 3px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      min-width: 460px;
+      max-width: 100%;
+      box-shadow: inset 0 1px 4px rgba(22, 43, 77, 0.04);
+    }
+
+    .elig-dates strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .portal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .portal-btn {
+      min-width: 170px;
+      padding: 11px 28px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .portal-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .portal-btn.confirm {
+      background: linear-gradient(180deg, #1B355F 0%, var(--navy-deep) 100%);
+      color: #FFFFFF;
+      border: 1.5px solid var(--navy-deep);
+      box-shadow: 0 4px 10px rgba(22, 43, 77, 0.24);
+    }
+
+    .portal-btn.skip {
+      background: #FFFFFF;
+      color: #495466;
+      border: 1.5px solid #9AA4B2;
+      box-shadow: 0 2px 6px rgba(14, 30, 56, 0.06);
+    }
+
+    /* ================= CARD 2: EXAM ADMISSION TICKET (16:9) ================= */
+    .card-ticket {
+      aspect-ratio: 16 / 9;
+    }
+
+    .ticket-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      min-height: 0;
+    }
+
+    .ticket-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 2px dashed rgba(22, 43, 77, 0.34);
+      position: relative;
+    }
+
+    /* Authentic semi-circle tear-off notches */
+    .ticket-main::before,
+    .ticket-main::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #E9E6DE;
+      border: 1px solid rgba(22, 43, 77, 0.26);
+      z-index: 6;
+    }
+    .ticket-main::before { top: -10px; }
+    .ticket-main::after { bottom: -10px; }
+
+    .ticket-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 26px;
+    }
+
+    .photo-box {
+      width: 118px;
+      height: 152px;
+      flex-shrink: 0;
+      background: #EFECE4;
+      border: 1.5px solid var(--navy);
+      outline: 1px solid rgba(184, 155, 94, 0.7);
+      outline-offset: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #8A93A1;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .photo-box:hover {
+      background: #E7E3D8;
+      color: var(--navy);
+    }
+
+    .photo-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: none;
+    }
+
+    .photo-box.has-photo img {
+      display: block;
+    }
+
+    .photo-box.has-photo span,
+    .photo-box.has-photo svg {
+      display: none;
+    }
+
+    .fields-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .fields-table td {
+      padding: 6.5px 6px;
+      border-bottom: 1px solid rgba(22, 43, 77, 0.08);
+      vertical-align: middle;
+    }
+
+    .fields-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fields-table .f-label {
+      width: 138px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .fields-table .f-val {
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    .fields-table .f-val.mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    .fields-table .f-val.candidate {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3.5px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .status-pill.confirmed {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .status-pill.confirmed .dot {
+      background: var(--emerald);
+    }
+
+    .status-pill.expired {
+      background: var(--burgundy-bg);
+      color: var(--burgundy);
+      border: 1px solid var(--burgundy-border);
+    }
+
+    .status-pill.expired .dot {
+      background: var(--burgundy);
+    }
+
+    .ticket-stub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 14px;
+      background: rgba(22, 43, 77, 0.025);
+      gap: 8px;
+    }
+
+    .qr-wrap {
+      width: 92px;
+      height: 92px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid rgba(22, 43, 77, 0.22);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .barcode-wrap {
+      width: 100%;
+      background: #fff;
+      padding: 6px 8px 4px;
+      border: 1px solid rgba(22, 43, 77, 0.14);
+      border-radius: 2px;
+      text-align: center;
+    }
+
+    .barcode-wrap svg {
+      width: 100%;
+      height: 36px;
+      display: block;
+    }
+
+    .barcode-text {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Realistic rubber-ink stamps */
+    .ink-stamp {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-style: double;
+      border-width: 4px;
+      border-radius: 4px;
+      padding: 4px 12px;
+      position: relative;
+      user-select: none;
+      mix-blend-mode: multiply;
+      /* Subtle distressed ink mask using CSS radial speckles */
+      -webkit-mask-image:
+        radial-gradient(circle at 18% 22%, rgba(0,0,0,0.45) 0 1px, #000 1.8px),
+        radial-gradient(circle at 72% 68%, rgba(0,0,0,0.5) 0 1.2px, #000 2px),
+        radial-gradient(circle at 46% 48%, rgba(0,0,0,0.6) 0 1px, #000 2.2px);
+      mask-image:
+        radial-gradient(circle at 18% 22%, rgba(0,0,0,0.45) 0 1px, #000 1.8px),
+        radial-gradient(circle at 72% 68%, rgba(0,0,0,0.5) 0 1.2px, #000 2px),
+        radial-gradient(circle at 46% 48%, rgba(0,0,0,0.6) 0 1px, #000 2.2px);
+    }
+
+    .ink-stamp.confirmed {
+      color: rgba(23, 102, 69, 0.88);
+      border-color: rgba(23, 102, 69, 0.88);
+      font-size: 13px;
+      transform: rotate(-7deg);
+      box-shadow: inset 0 0 0 1px rgba(23, 102, 69, 0.25);
+    }
+
+    .ink-stamp.expired {
+      color: rgba(142, 36, 48, 0.84);
+      border-color: rgba(142, 36, 48, 0.84);
+      font-size: 20px;
+      padding: 6px 20px;
+      transform: rotate(-9deg);
+      box-shadow: inset 0 0 0 1px rgba(142, 36, 48, 0.22);
+    }
+
+    .signature-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .signature-block svg {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .sig-line {
+      width: 100%;
+      max-width: 140px;
+      border-top: 1px solid rgba(22, 43, 77, 0.45);
+      padding-top: 3px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ================= CARD 3: CONFIRMATION EXPIRED (3:2) ================= */
+    .card-expired {
+      aspect-ratio: 3 / 2;
+    }
+
+    .expired-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 42px 20px;
+      gap: 18px;
+    }
+
+    .summary-box {
+      background: #FFFFFF;
+      border: 1px solid #C8CFD8;
+      border-left: 4px solid var(--burgundy);
+      border-radius: 3px;
+      padding: 16px 24px;
+      box-shadow: inset 0 1px 4px rgba(14, 30, 56, 0.04);
+    }
+
+    .summary-box .fields-table .f-label {
+      width: 158px;
+    }
+
+    .gold-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent);
+    }
+
+    .expired-message {
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #2B333F;
+      padding: 4px 16px;
+    }
+
+    .expired-message strong {
+      color: var(--navy-deep);
+      font-weight: 700;
+    }
+
+    .expired-signoff {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 34px;
+      padding-top: 8px;
+      padding-right: 10px;
+    }
+
+    .expired-signoff .signature-block {
+      width: 165px;
+    }
+
+    /* Editable affordance */
+    body.edit-mode [contenteditable="true"] {
+      outline: 1px dashed rgba(184, 155, 94, 0.9);
+      outline-offset: 2px;
+      border-radius: 2px;
+      cursor: text;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 700px) {
+      .card-eligibility,
+      .card-ticket,
+      .card-expired {
+        aspect-ratio: auto;
+      }
+      .doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .ref-meta {
+        text-align: left;
+      }
+      .ticket-body {
+        grid-template-columns: 1fr;
+      }
+      .ticket-main {
+        border-right: none;
+        border-bottom: 2px dashed rgba(22, 43, 77, 0.34);
+      }
+      .ticket-main::before,
+      .ticket-main::after {
+        display: none;
+      }
+      .ticket-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .elig-dates {
+        min-width: 0;
+        width: 100%;
+      }
+      .elig-body,
+      .expired-body {
+        padding: 20px;
+      }
+      .expired-signoff {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 16px;
+      }
+    }
+
+    /* ================= PRINT STYLES ================= */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+
+      .toolbar,
+      .hint-bar,
+      .doc-label {
+        display: none !important;
+      }
+
+      .stage {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        gap: 10mm;
+      }
+
+      .doc-wrapper {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .doc-card {
+        box-shadow: none !important;
+        max-width: 178mm !important;
+      }
+
+      .ticket-main::before,
+      .ticket-main::after {
+        background: #FFFFFF !important;
+      }
+
+      body.fit-one-page .stage {
+        gap: 4.5mm;
+      }
+
+      body.fit-one-page .doc-card {
+        max-width: 132mm !important;
+      }
+
+      body.fit-one-page .doc-header {
+        padding: 8px 14px;
+      }
+
+      body.fit-one-page .crest-slot {
+        width: 34px;
+        height: 34px;
+      }
+
+      body.fit-one-page .brand-title {
+        font-size: 13px;
+      }
+
+      body.fit-one-page .brand-title.ticket-title {
+        font-size: 11.5px;
+      }
+
+      body.fit-one-page .brand-subtitle {
+        font-size: 8px;
+      }
+
+      body.fit-one-page .ref-meta {
+        font-size: 8px;
+      }
+
+      body.fit-one-page .elig-body {
+        padding: 12px 22px 10px;
+        gap: 5px;
+      }
+
+      body.fit-one-page .elig-eyebrow { font-size: 9px; }
+      body.fit-one-page .elig-main-title { font-size: 20px; }
+      body.fit-one-page .elig-congrats { font-size: 13px; }
+      body.fit-one-page .elig-copy { font-size: 10px; line-height: 1.42; }
+      body.fit-one-page .elig-dates { padding: 6px 12px; font-size: 10px; min-width: 0; line-height: 1.45; }
+      body.fit-one-page .portal-actions { margin-top: 8px; gap: 10px; }
+      body.fit-one-page .portal-btn { min-width: 110px; padding: 6px 14px; font-size: 9.5px; }
+
+      body.fit-one-page .ticket-content { padding: 10px 14px; gap: 14px; }
+      body.fit-one-page .photo-box { width: 76px; height: 98px; font-size: 8px; }
+      body.fit-one-page .fields-table { font-size: 9.5px; }
+      body.fit-one-page .fields-table td { padding: 3.5px 4px; }
+      body.fit-one-page .fields-table .f-label { width: 98px; font-size: 8px; }
+      body.fit-one-page .fields-table .f-val.candidate { font-size: 11.5px; }
+      body.fit-one-page .status-pill { font-size: 8px; padding: 2px 7px; }
+      body.fit-one-page .ticket-stub { padding: 10px 8px 8px; gap: 4px; }
+      body.fit-one-page .qr-wrap { width: 58px; height: 58px; padding: 3px; }
+      body.fit-one-page .barcode-wrap svg { height: 22px; }
+      body.fit-one-page .barcode-text { font-size: 7px; }
+      body.fit-one-page .ink-stamp.confirmed { font-size: 9px; padding: 2px 7px; border-width: 2.5px; }
+
+      body.fit-one-page .expired-body { padding: 14px 24px 10px; gap: 10px; }
+      body.fit-one-page .summary-box { padding: 8px 14px; }
+      body.fit-one-page .expired-message { font-size: 11px; line-height: 1.5; }
+      body.fit-one-page .ink-stamp.expired { font-size: 14px; padding: 4px 12px; border-width: 3px; }
+      body.fit-one-page .signature-block svg { height: 18px; }
+      body.fit-one-page .sig-line { font-size: 7px; }
+
+      body.fit-one-page .doc-footer {
+        padding: 5px 14px;
+        font-size: 7.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CONTROL BAR (Hidden when printing) ================= -->
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <div id="toolbarCrest" style="width:32px;height:32px;"></div>
+      <div>
+        <strong>ST. CLAIRE’S ACADEMY</strong>
+        <span>GEPA Official Document Generator • Print Ready</span>
+      </div>
+    </div>
+
+    <div class="toolbar-controls">
+      <div class="seg-group" role="tablist" aria-label="Filter documents">
+        <button class="btn active" data-filter="all">All (3)</button>
+        <button class="btn" data-filter="eligibility">Eligibility</button>
+        <button class="btn" data-filter="ticket">Admission Ticket</button>
+        <button class="btn" data-filter="expired">Expired</button>
+      </div>
+
+      <button class="btn" id="uploadPhotoBtn" title="Upload portrait for Admission Ticket">📷 Add Photo</button>
+      <input type="file" id="photoInput" accept="image/*" hidden />
+
+      <button class="btn" id="editBtn" title="Click text on documents to edit">✎ Edit Text</button>
+      <button class="btn" id="cutBtn" title="Show dashed cut borders for scissors">✂ Cut Guides</button>
+      <button class="btn" id="fitOneBtn" title="Scale all 3 cards onto one A4 print page">▤ Fit 1 A4</button>
+      <button class="btn btn-print" id="printBtn">🖨 Print / Save PDF</button>
+    </div>
+  </header>
+
+  <p class="hint-bar">
+    Tip: Click the <strong>PHOTO</strong> box on the Admission Ticket to upload Genevieve’s portrait. When printing, enable <strong>Background graphics</strong> so navy, gold, green, and burgundy colors appear accurately.
+  </p>
+
+  <!-- ================= 3 UNIFIED DOCUMENTS ================= -->
+  <main class="stage">
+
+    <!-- 1. ELIGIBILITY NOTICE -->
+    <section class="doc-wrapper" data-doc="eligibility" id="docEligibility">
+      <div class="doc-label">1 • Eligibility Notice (Turning Point — 3:2)</div>
+      <div class="cut-frame">
+        <article class="doc-card card-eligibility">
+          <div class="doc-inner">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+            <div class="security-watermark" aria-hidden="true"></div>
+
+            <div class="doc-header">
+              <div class="brand-lockup">
+                <div class="crest-slot js-crest"></div>
+                <div>
+                  <div class="brand-title editable">ST. CLAIRE’S ACADEMY</div>
+                  <div class="brand-subtitle editable">Office of Language Assessment</div>
+                </div>
+              </div>
+              <div class="ref-meta editable">Ref: GEPA-2025-1015-EN</div>
+            </div>
+
+            <div class="elig-body">
+              <div class="elig-eyebrow editable">GLOBAL ENGLISH PROFICIENCY ASSESSMENT (GEPA)</div>
+              <div class="title-rule-wrap">
+                <h1 class="elig-main-title editable">ELIGIBILITY NOTICE</h1>
+              </div>
+
+              <div class="elig-congrats editable">Congratulations, Genevieve Sterling!</div>
+              <p class="elig-copy editable">
+                You have been selected for a <strong>FREE school-quota spot</strong> in the GEPA Exam.
+              </p>
+
+              <div class="elig-dates editable">
+                <div><strong>Exam Date:</strong> November 15, 2025</div>
+                <div>Please confirm your seat before <strong>October 15, 2025 (11:59 PM)</strong>.</div>
+              </div>
+
+              <div class="portal-actions">
+                <button type="button" class="portal-btn confirm" id="simConfirm" title="Jump to World B Ticket">CONFIRM</button>
+                <button type="button" class="portal-btn skip" id="simSkip" title="Jump to World A Expired Notice">SKIP</button>
+              </div>
+            </div>
+
+            <div class="doc-footer editable">
+              Global English Proficiency Assessment (GEPA) • Official Portal
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. EXAM ADMISSION TICKET (WORLD B) -->
+    <section class="doc-wrapper" data-doc="ticket" id="docTicket">
+      <div class="doc-label">2 • World B: Exam Admission Ticket (16:9)</div>
+      <div class="cut-frame">
+        <article class="doc-card card-ticket">
+          <div class="doc-inner">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+            <div class="security-watermark" aria-hidden="true"></div>
+
+            <div class="doc-header">
+              <div class="brand-lockup">
+                <div class="crest-slot js-crest"></div>
+                <div>
+                  <div class="brand-title ticket-title editable">GEPA — OFFICIAL EXAM ADMISSION TICKET</div>
+                  <div class="brand-subtitle editable">ST. CLAIRE’S ACADEMY • Office of Language Assessment</div>
+                </div>
+              </div>
+              <div class="ref-meta editable">Ref: GEPA-2025-1015-AT</div>
+            </div>
+
+            <div class="ticket-body">
+              <div class="ticket-main">
+                <div class="ticket-content">
+                  <div class="photo-box" id="photoBox" title="Click to upload candidate photo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M4 20c0-3.6 3.6-6 8-6s8 2.4 8 6"></path>
+                    </svg>
+                    <span>PHOTO</span>
+                    <img id="candidatePhoto" alt="Candidate Photo" />
+                  </div>
+
+                  <table class="fields-table">
+                    <tr>
+                      <td class="f-label">Candidate Name</td>
+                      <td class="f-val candidate editable">Genevieve Sterling</td>
+                    </tr>
+                    <tr>
+                      <td class="f-label">School</td>
+                      <td class="f-val editable">St. Claire’s Academy</td>
+                    </tr>
+                    <tr>
+                      <td class="f-label">Seat ID</td>
+                      <td class="f-val mono editable">G-2025-104</td>
+                    </tr>
+                    <tr>
+                      <td class="f-label">Status</td>
+                      <td>
+                        <span class="status-pill confirmed editable">
+                          <span class="dot"></span>CONFIRMED (Free Quota)
+                        </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="f-label">Exam Date</td>
+                      <td class="f-val editable">November 15, 2025</td>
+                    </tr>
+                    <tr>
+                      <td class="f-label">Time</td>
+                      <td class="f-val editable">09:00 AM – 12:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td class="f-label">Venue</td>
+                      <td class="f-val editable">Hall B, St. Claire’s Language Center</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div class="doc-footer editable" style="text-align:left; padding-left:26px;">
+                  Please bring this ticket and a valid student ID to the examination hall.
+                </div>
+              </div>
+
+              <aside class="ticket-stub">
+                <div class="qr-wrap" id="qrSlot" aria-label="Verification QR Code"></div>
+
+                <div class="barcode-wrap">
+                  <div id="barcodeSlot" aria-label="Seat Barcode"></div>
+                  <div class="barcode-text editable">G-2025-104</div>
+                </div>
+
+                <div class="ink-stamp confirmed">CONFIRMED</div>
+
+                <div class="signature-block">
+                  <div class="js-signature"></div>
+                  <div class="sig-line">Authorized Registrar</div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. CONFIRMATION EXPIRED (WORLD A) -->
+    <section class="doc-wrapper" data-doc="expired" id="docExpired">
+      <div class="doc-label">3 • World A: Confirmation Expired (3:2)</div>
+      <div class="cut-frame">
+        <article class="doc-card card-expired">
+          <div class="doc-inner">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+            <div class="security-watermark" aria-hidden="true"></div>
+
+            <div class="doc-header">
+              <div class="brand-lockup">
+                <div class="crest-slot js-crest"></div>
+                <div>
+                  <div class="brand-title ticket-title editable">GEPA — CONFIRMATION EXPIRED</div>
+                  <div class="brand-subtitle editable">ST. CLAIRE’S ACADEMY • Office of Language Assessment</div>
+                </div>
+              </div>
+              <div class="ref-meta editable">Ref: GEPA-2025-1016-EX</div>
+            </div>
+
+            <div class="expired-body">
+              <div class="summary-box">
+                <table class="fields-table">
+                  <tr>
+                    <td class="f-label">Candidate Name</td>
+                    <td class="f-val candidate editable">Genevieve Sterling</td>
+                  </tr>
+                  <tr>
+                    <td class="f-label">School</td>
+                    <td class="f-val editable">St. Claire’s Academy</td>
+                  </tr>
+                  <tr>
+                    <td class="f-label">Status</td>
+                    <td>
+                      <span class="status-pill expired editable">
+                        <span class="dot"></span>NOT CONFIRMED
+                      </span>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="gold-divider"></div>
+
+              <div class="expired-message editable">
+                The free quota deadline (<strong>October 15, 2025</strong>) has passed.<br />
+                Your seat has been released. Please apply for a paid round later.
+              </div>
+
+              <div class="expired-signoff">
+                <div class="ink-stamp expired">EXPIRED</div>
+                <div class="signature-block">
+                  <div class="js-signature"></div>
+                  <div class="sig-line">Authorized Registrar</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-footer editable">
+              Global English Proficiency Assessment (GEPA) • Automated System Notice
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ========= 1. SHARED CREST EMBLEM (Open Book + Laurel Wreath) ========= */
+    function createCrestSVG() {
+      return `
+        <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="St. Claire's Academy Crest">
+          <circle cx="50" cy="50" r="46" fill="#0E1E38" stroke="#B89B5E" stroke-width="2.6"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#DCC99C" stroke-width="1" stroke-dasharray="2.5 2"/>
+          <!-- Laurel left -->
+          <g fill="#C9AE73">
+            <ellipse cx="22" cy="60" rx="3.2" ry="6.2" transform="rotate(-38 22 60)"/>
+            <ellipse cx="19" cy="49" rx="3.1" ry="6.2" transform="rotate(-14 19 49)"/>
+            <ellipse cx="21" cy="38" rx="3" ry="6" transform="rotate(14 21 38)"/>
+            <ellipse cx="28" cy="28" rx="2.9" ry="5.6" transform="rotate(42 28 28)"/>
+            <ellipse cx="29" cy="69" rx="3" ry="5.8" transform="rotate(-64 29 69)"/>
+          </g>
+          <!-- Laurel right -->
+          <g fill="#C9AE73">
+            <ellipse cx="78" cy="60" rx="3.2" ry="6.2" transform="rotate(38 78 60)"/>
+            <ellipse cx="81" cy="49" rx="3.1" ry="6.2" transform="rotate(14 81 49)"/>
+            <ellipse cx="79" cy="38" rx="3" ry="6" transform="rotate(-14 79 38)"/>
+            <ellipse cx="72" cy="28" rx="2.9" ry="5.6" transform="rotate(-42 72 28)"/>
+            <ellipse cx="71" cy="69" rx="3" ry="5.8" transform="rotate(64 71 69)"/>
+          </g>
+          <!-- Shield -->
+          <path d="M50 23 L69 29 L69 49 C69 62 60 72 50 77 C40 72 31 62 31 49 L31 29 Z"
+                fill="#162B4D" stroke="#DCC99C" stroke-width="2"/>
+          <!-- Open book inside shield -->
+          <path d="M50 42 C46 39 40 39 36.5 41 L36.5 57 C40.5 55.2 46 55.4 50 58.6 C54 55.4 59.5 55.2 63.5 57 L63.5 41 C60 39 54 39 50 42 Z"
+                fill="#FAF8F3" stroke="#B89B5E" stroke-width="1.2"/>
+          <line x1="50" y1="42" x2="50" y2="58.6" stroke="#B89B5E" stroke-width="1.3"/>
+          <!-- Top star -->
+          <polygon points="50,27 52,32 57.2,32.2 53,35.4 54.4,40.4 50,37.4 45.6,40.4 47,35.4 42.8,32.2 48,32"
+                   fill="#DCC99C"/>
+          <!-- Ribbon arc -->
+          <path d="M35 76 Q50 84 65 76" fill="none" stroke="#B89B5E" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    document.querySelectorAll(".js-crest").forEach((el) => {
+      el.innerHTML = createCrestSVG();
+    });
+    document.getElementById("toolbarCrest").innerHTML = createCrestSVG();
+
+    /* ========= 2. SHARED REGISTRAR SIGNATURE (Fountain-pen SVG) ========= */
+    const signatureSVG = `
+      <svg viewBox="0 0 180 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 31 C20 8, 33 5, 29 22 C26 35, 38 19, 44 17 C49 15, 46 28, 53 26
+                 C59 24, 62 12, 68 13 C74 14, 64 31, 76 26 C83 23, 86 19, 92 22
+                 C96 24, 98 20, 104 20 C110 20, 106 27, 114 24 C122 21, 130 15, 138 19
+                 C144 22, 138 26, 152 22 C160 20, 165 18, 170 18"
+              fill="none" stroke="#1A3263" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M38 33 Q92 27 154 30" fill="none" stroke="#1A3263" stroke-width="1.05" stroke-linecap="round" opacity="0.72"/>
+      </svg>
+    `;
+    document.querySelectorAll(".js-signature").forEach((el) => {
+      el.innerHTML = signatureSVG;
+    });
+
+    /* ========= 3. REPEATING SECURITY WATERMARK ========= */
+    const wmText = "ST. CLAIRE’S ACADEMY • GEPA • ";
+    document.querySelectorAll(".security-watermark").forEach((el) => {
+      el.innerHTML = Array.from({ length: 48 }, () => `<span>${wmText}</span>`).join("");
+    });
+
+    /* ========= 4. REAL CODE-39 BARCODE GENERATOR FOR "G-2025-104" ========= */
+    const CODE39 = {
+      "0": "nnnwwnwnn",
+      "1": "wnnwnnnnw",
+      "2": "nnwwnnnnw",
+      "4": "nnnwwnnnw",
+      "5": "wnnwwnnnn",
+      "G": "nnnnnwwnw",
+      "-": "nwnnnnwnw",
+      "*": "nwnnwnwnn"
+    };
+
+    function renderBarcode(value) {
+      const encoded = `*${value.toUpperCase()}*`;
+      const narrow = 1.6;
+      const wide = 4.0;
+      let x = 2;
+      let rects = "";
+
+      for (const ch of encoded) {
+        const pattern = CODE39[ch];
+        if (!pattern) continue;
+        for (let i = 0; i < 9; i++) {
+          const w = pattern[i] === "w" ? wide : narrow;
+          if (i % 2 === 0) {
+            rects += `<rect x="${x.toFixed(2)}" y="0" width="${w.toFixed(2)}" height="36" fill="#111827"/>`;
+          }
+          x += w;
+        }
+        x += narrow; // inter-character gap
+      }
+      x += 2;
+      return `<svg viewBox="0 0 ${x.toFixed(2)} 36" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    }
+    document.getElementById("barcodeSlot").innerHTML = renderBarcode("G-2025-104");
+
+    /* ========= 5. DETERMINISTIC VERIFICATION QR SVG ========= */
+    function renderQR(seedStr) {
+      const size = 25;
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+
+      function drawFinder(ox, oy) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = oy + r, cc = ox + c;
+            if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+            if (r === -1 || r === 7 || c === -1 || c === 7) {
+              grid[rr][cc] = 0;
+            } else if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) {
+              grid[rr][cc] = 1;
+            } else {
+              grid[rr][cc] = 0;
+            }
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(size - 7, 0);
+      drawFinder(0, size - 7);
+
+      // Alignment pattern (Version 2 style at bottom-right)
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const on = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+          grid[18 + r][18 + c] = on ? 1 : 0;
+        }
+      }
+
+      // Timing lines
+      for (let i = 8; i < size - 8; i++) {
+        if (grid[6][i] === null) grid[6][i] = i % 2 === 0 ? 1 : 0;
+        if (grid[i][6] === null) grid[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+
+      // Deterministic PRNG seeded by ticket text
+      let seed = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        seed ^= seedStr.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+      function rand() {
+        seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+        return (seed >>> 0) / 4294967296;
+      }
+
+      let cells = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const v = grid[r][c] !== null ? grid[r][c] : (rand() > 0.49 ? 1 : 0);
+          if (v) {
+            cells += `<rect x="${c}" y="${r}" width="1.02" height="1.02" fill="#162B4D"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">${cells}</svg>`;
+    }
+    document.getElementById("qrSlot").innerHTML = renderQR("GEPA|G-2025-104|GENEVIEVE-STERLING|CONFIRMED");
+
+    /* ========= 6. INTERACTIVE TOOLBAR CONTROLS ========= */
+    // Filter buttons
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".doc-wrapper").forEach((wrap) => {
+          wrap.classList.toggle("hidden", filter !== "all" && wrap.dataset.doc !== filter);
+        });
+      });
+    });
+
+    // Photo upload
+    const photoInput = document.getElementById("photoInput");
+    const photoBox = document.getElementById("photoBox");
+    const candidatePhoto = document.getElementById("candidatePhoto");
+
+    document.getElementById("uploadPhotoBtn").addEventListener("click", () => photoInput.click());
+    photoBox.addEventListener("click", () => photoInput.click());
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        candidatePhoto.src = reader.result;
+        photoBox.classList.add("has-photo");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Live edit toggle
+    let isEditing = false;
+    const editBtn = document.getElementById("editBtn");
+    editBtn.addEventListener("click", () => {
+      isEditing = !isEditing;
+      document.body.classList.toggle("edit-mode", isEditing);
+      editBtn.classList.toggle("active", isEditing);
+      document.querySelectorAll(".editable").forEach((el) => {
+        el.contentEditable = isEditing ? "true" : "false";
+      });
+    });
+
+    // Cut guides toggle
+    const cutBtn = document.getElementById("cutBtn");
+    cutBtn.addEventListener("click", () => {
+      document.body.classList.toggle("show-cut-guides");
+      cutBtn.classList.toggle("active");
+    });
+
+    // Fit 1 A4 toggle
+    const fitOneBtn = document.getElementById("fitOneBtn");
+    fitOneBtn.addEventListener("click", () => {
+      document.body.classList.toggle("fit-one-page");
+      fitOneBtn.classList.toggle("active");
+    });
+
+    // Print
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Portal CONFIRM / SKIP interactive highlight on Eligibility Notice
+    function focusDoc(id) {
+      document.querySelector('[data-filter="all"]').click();
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      const card = target.querySelector(".doc-card");
+      card.classList.remove("pulse-highlight");
+      void card.offsetWidth;
+      card.classList.add("pulse-highlight");
+      setTimeout(() => card.classList.remove("pulse-highlight"), 1400);
+    }
+
+    document.getElementById("simConfirm").addEventListener("click", () => focusDoc("docTicket"));
+    document.getElementById("simSkip").addEventListener("click", () => focusDoc("docExpired"));
+  </script>
+</body>
+</html>
