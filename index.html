@@ -500,7 +500,7 @@
       flex: 1 1 0%;
       min-height: 0;
       display: grid;
-      grid-template-columns: 74% 26%;
+      grid-template-columns: 73% 27%;
       overflow: hidden;
     }
 
@@ -508,11 +508,11 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      min-width: 0;
       border-right: 1.6px dashed rgba(22, 43, 77, 0.36);
       position: relative;
     }
 
-    /* Subtle punch notches inside ticket-body */
     .ticket-main::before,
     .ticket-main::after {
       content: "";
@@ -533,13 +533,13 @@
       min-height: 0;
       display: flex;
       align-items: center;
-      gap: 20px;
-      padding: 14px 22px;
+      gap: 18px;
+      padding: 14px 18px 14px 22px;
     }
 
     .photo-box {
-      width: 114px;
-      height: 148px;
+      width: 112px;
+      height: 146px;
       flex-shrink: 0;
       background: #EFECE4;
       border: 1.5px solid var(--navy);
@@ -590,7 +590,7 @@
     .fields-table tr:last-child td { border-bottom: none; }
 
     .fields-table .f-label {
-      width: 118px;
+      width: 112px;
       font-size: 9.8px;
       font-weight: 600;
       letter-spacing: 0.065em;
@@ -644,58 +644,109 @@
     }
     .status-pill.expired .dot { background: var(--burgundy); }
 
+    /* ---- Upgraded balanced right stub ---- */
     .ticket-stub {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 12px 12px;
+      padding: 15px 15px 12px;
       background: rgba(22, 43, 77, 0.025);
       min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .stub-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .stub-top {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
+      min-width: 0;
+    }
+
+    .qr-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
 
     .qr-wrap {
-      width: 86px;
-      height: 86px;
+      width: 104px;
+      height: 104px;
       background: #fff;
-      padding: 5px;
-      border: 1px solid rgba(22, 43, 77, 0.24);
+      padding: 6px;
+      border: 1px solid rgba(22, 43, 77, 0.28);
       border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    .qr-caption {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
     .barcode-wrap {
       width: 100%;
+      max-width: 158px;
       background: #fff;
       padding: 5px 7px 3px;
-      border: 1px solid rgba(22, 43, 77, 0.16);
+      border: 1px solid rgba(22, 43, 77, 0.2);
       border-radius: 2px;
       text-align: center;
+      overflow: hidden;
     }
 
     .barcode-wrap svg {
       width: 100%;
-      height: 32px;
+      height: 30px;
       display: block;
     }
 
     .barcode-text {
       font-family: var(--font-mono);
-      font-size: 8.8px;
-      letter-spacing: 0.13em;
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
       color: var(--ink);
       margin-top: 2px;
       font-weight: 600;
+    }
+
+    .stub-divider {
+      width: 82%;
+      height: 1px;
+      background: rgba(184, 155, 94, 0.55);
+    }
+
+    .stamp-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stamp-date {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
     }
 
     /* Clean pure-vector ink stamps (no rasterizing masks/shadows!) */
@@ -888,6 +939,7 @@
       }
 
       .gold-divider,
+      .stub-divider,
       .title-rule-wrap::before,
       .title-rule-wrap::after {
         background: #B89B5E !important;
@@ -1006,24 +1058,31 @@
       .portal-actions { gap: 4.8mm !important; }
       .portal-btn { min-width: 40mm !important; padding: 2.5mm 6.5mm !important; font-size: 8.8pt !important; }
 
-      .ticket-content { padding: 3.8mm 5.6mm !important; gap: 5.2mm !important; }
+      .ticket-content { padding: 3.8mm 4.8mm 3.8mm 5.6mm !important; gap: 5mm !important; }
       .photo-box { width: 29.5mm !important; height: 38.5mm !important; }
-      .fields-table { font-size: 9.1pt !important; }
+      .fields-table { font-size: 9pt !important; }
       .fields-table td { padding: 1.75mm 1.3mm !important; }
-      .fields-table .f-label { width: 31mm !important; font-size: 7pt !important; }
+      .fields-table .f-label { width: 30mm !important; font-size: 6.9pt !important; }
       .fields-table .f-val.candidate { font-size: 11.4pt !important; }
       .status-pill { font-size: 7.5pt !important; padding: 0.9mm 2.6mm !important; }
-      .ticket-stub { padding: 4.2mm 3.2mm 3mm !important; }
-      .stub-top { gap: 2.5mm !important; }
-      .qr-wrap { width: 22mm !important; height: 22mm !important; padding: 1.3mm !important; }
-      .barcode-wrap svg { height: 8.2mm !important; }
-      .barcode-text { font-size: 6.5pt !important; }
-      .ink-stamp.confirmed { font-size: 8.2pt !important; padding: 0.9mm 2.5mm !important; border-width: 2.6px !important; }
+
+      .ticket-stub { padding: 3.8mm 3.8mm 3mm !important; }
+      .stub-eyebrow { font-size: 6pt !important; }
+      .stub-top { gap: 2.2mm !important; }
+      .qr-wrap { width: 26mm !important; height: 26mm !important; padding: 1.5mm !important; }
+      .qr-caption { font-size: 5.2pt !important; }
+      .barcode-wrap { max-width: 41mm !important; padding: 1.3mm 1.8mm 1mm !important; }
+      .barcode-wrap svg { height: 7.5mm !important; }
+      .barcode-text { font-size: 6pt !important; }
+      .stamp-group { gap: 1.2mm !important; }
+      .stamp-date { font-size: 5.2pt !important; }
+      .ink-stamp.confirmed { font-size: 8.5pt !important; padding: 0.9mm 2.6mm !important; border-width: 2.6px !important; }
       .signature-block svg { height: 6.2mm !important; }
       .sig-line { font-size: 5.8pt !important; }
 
       .expired-body { padding: 4.8mm 10.5mm !important; gap: 4.8mm !important; }
       .summary-box { padding: 3mm 5.8mm !important; }
+      .summary-box .fields-table .f-label { width: 38mm !important; }
       .expired-message { font-size: 10.6pt !important; line-height: 1.68 !important; }
       .ink-stamp.expired { font-size: 14.5pt !important; padding: 1.4mm 5mm !important; }
       .expired-signoff { gap: 8.5mm !important; }
@@ -1197,15 +1256,25 @@
               </div>
 
               <aside class="ticket-stub">
+                <div class="stub-eyebrow">EXAMINER STUB</div>
+
                 <div class="stub-top">
-                  <div class="qr-wrap" id="qrSlot" aria-label="Verification QR Code"></div>
+                  <div class="qr-block">
+                    <div class="qr-wrap" id="qrSlot" aria-label="Verification QR Code"></div>
+                    <div class="qr-caption">SCAN TO VERIFY</div>
+                  </div>
                   <div class="barcode-wrap">
                     <div id="barcodeSlot" aria-label="Seat Barcode"></div>
                     <div class="barcode-text editable">G-2025-104</div>
                   </div>
                 </div>
 
-                <div class="ink-stamp confirmed">CONFIRMED</div>
+                <div class="stub-divider"></div>
+
+                <div class="stamp-group">
+                  <div class="ink-stamp confirmed">CONFIRMED</div>
+                  <div class="stamp-date editable">ISSUED: OCT 15, 2025</div>
+                </div>
 
                 <div class="signature-block">
                   <div class="js-signature"></div>
