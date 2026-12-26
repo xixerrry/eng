@@ -27,7 +27,7 @@
       --font-mono: "IBM Plex Mono", "Courier New", monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -41,7 +41,7 @@
         #E9E6DE;
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
 
     /* ================= TOOLBAR ================= */
@@ -50,6 +50,7 @@
       top: 0;
       z-index: 100;
       background: rgba(22, 43, 77, 0.97);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       color: #fff;
       border-bottom: 2px solid var(--gold);
@@ -114,9 +115,7 @@
       white-space: nowrap;
     }
 
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
+    .btn:hover { background: rgba(255, 255, 255, 0.2); }
 
     .seg-group .btn {
       border: none;
@@ -124,10 +123,7 @@
       border-radius: 0;
       background: transparent;
     }
-
-    .seg-group .btn:last-child {
-      border-right: none;
-    }
+    .seg-group .btn:last-child { border-right: none; }
 
     .seg-group .btn.active,
     .btn.active {
@@ -143,10 +139,7 @@
       border-color: #fff;
       font-weight: 700;
     }
-
-    .btn-print:hover {
-      background: var(--ivory);
-    }
+    .btn-print:hover { background: var(--ivory); }
 
     .hint-bar {
       max-width: 920px;
@@ -155,10 +148,10 @@
       font-size: 12px;
       color: var(--muted);
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* ================= STAGE / PREVIEW ================= */
+    /* ================= STAGE ================= */
     .stage {
       max-width: 920px;
       margin: 20px auto 0;
@@ -166,7 +159,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 32px;
+      gap: 36px;
     }
 
     .doc-wrapper {
@@ -177,9 +170,7 @@
       gap: 8px;
     }
 
-    .doc-wrapper.hidden {
-      display: none !important;
-    }
+    .doc-wrapper.hidden { display: none !important; }
 
     .doc-label {
       align-self: flex-start;
@@ -189,16 +180,14 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--navy);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(22, 43, 77, 0.14);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 99px;
     }
 
     @media (max-width: 840px) {
-      .doc-label {
-        margin-left: 0;
-      }
+      .doc-label { margin-left: 0; }
     }
 
     .cut-frame {
@@ -211,13 +200,13 @@
     }
 
     body.show-cut-guides .cut-frame {
-      border-color: rgba(22, 43, 77, 0.5);
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.45);
-      max-width: 804px;
+      border-color: rgba(22, 43, 77, 0.55);
+      padding: 7px;
+      background: rgba(255, 255, 255, 0.5);
+      max-width: 806px;
     }
 
-    /* ================= UNIFIED A5 LANDSCAPE CARD (210:148) ================= */
+    /* ================= ROCK-SOLID A5 CARD (Safari-safe) ================= */
     .doc-card {
       position: relative;
       width: 100%;
@@ -225,41 +214,46 @@
       aspect-ratio: 210 / 148;
       background-color: var(--ivory);
       color: var(--ink);
-      overflow: hidden;
+      border: 1.5px solid var(--navy);
+      border-radius: 1px;
       box-shadow:
         0 18px 42px rgba(14, 30, 56, 0.18),
         0 2px 6px rgba(14, 30, 56, 0.1);
-      border: 1.5px solid var(--navy);
-      padding: 5px;
       transition: box-shadow 0.25s ease;
     }
 
     .doc-card.pulse-highlight {
       box-shadow:
-        0 0 0 4px rgba(184, 155, 94, 0.85),
+        0 0 0 4px rgba(184, 155, 94, 0.88),
         0 22px 50px rgba(14, 30, 56, 0.28);
     }
 
+    /* Pinned strictly to all 4 inner edges — impossible to clip bottom in Safari */
     .doc-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 1px solid var(--gold);
+      position: absolute;
+      inset: 5px;
+      border: 1.25px solid var(--gold);
       display: flex;
       flex-direction: column;
       background-color: var(--ivory);
+    }
+
+    /* Dedicated clipped background layer for guilloché + watermark */
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
       background-image:
         repeating-radial-gradient(circle at 0 0, transparent 0, transparent 14px, rgba(184, 155, 94, 0.055) 14.5px, transparent 15.5px),
         repeating-radial-gradient(circle at 100% 100%, transparent 0, transparent 14px, rgba(22, 43, 77, 0.032) 14.5px, transparent 15.5px),
         linear-gradient(120deg, rgba(184, 155, 94, 0.04) 0%, transparent 45%, rgba(22, 43, 77, 0.035) 100%);
-      overflow: hidden;
     }
 
     .security-watermark {
       position: absolute;
-      inset: -40%;
-      pointer-events: none;
-      z-index: 0;
+      inset: -35%;
       display: flex;
       flex-wrap: wrap;
       align-content: center;
@@ -270,37 +264,38 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.22em;
-      color: rgba(22, 43, 77, 0.032);
+      color: rgba(22, 43, 77, 0.034);
       white-space: nowrap;
       user-select: none;
     }
 
+    /* 4 symmetrical corner ornaments */
     .corner {
       position: absolute;
       width: 13px;
       height: 13px;
       border: 1.5px solid var(--gold);
       pointer-events: none;
-      z-index: 5;
+      z-index: 10;
     }
     .corner.tl { top: 4px; left: 4px; border-right: none; border-bottom: none; }
     .corner.tr { top: 4px; right: 4px; border-left: none; border-bottom: none; }
     .corner.bl { bottom: 4px; left: 4px; border-right: none; border-top: none; }
     .corner.br { bottom: 4px; right: 4px; border-left: none; border-top: none; }
 
-    /* Shared header */
+    /* ================= SHARED HEADER ================= */
     .doc-header {
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      flex: 0 0 auto;
       background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #fff;
-      padding: 15px 24px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       border-bottom: 2.5px solid var(--gold);
-      flex-shrink: 0;
     }
 
     .brand-lockup {
@@ -311,8 +306,8 @@
     }
 
     .crest-slot {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -329,7 +324,7 @@
     }
 
     .brand-title.ticket-title {
-      font-size: 16.5px;
+      font-size: 16px;
       letter-spacing: 0.055em;
     }
 
@@ -347,47 +342,48 @@
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Shared footer */
+    /* ================= SHARED FOOTER ================= */
     .doc-footer {
       position: relative;
-      z-index: 2;
-      margin-top: auto;
-      padding: 9px 24px;
-      border-top: 1px solid rgba(184, 155, 94, 0.5);
-      background: rgba(22, 43, 77, 0.035);
+      z-index: 3;
+      flex: 0 0 auto;
+      padding: 8px 24px;
+      border-top: 1px solid rgba(184, 155, 94, 0.55);
+      background: rgba(22, 43, 77, 0.04);
       font-size: 10px;
+      line-height: 1.35;
       letter-spacing: 0.03em;
       color: var(--muted);
       text-align: center;
-      flex-shrink: 0;
     }
 
     /* ================= CARD 1: ELIGIBILITY NOTICE ================= */
     .elig-body {
       position: relative;
       z-index: 2;
-      flex: 1;
+      flex: 1 1 0%;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px 42px 16px;
-      gap: 10px;
+      padding: 16px 42px;
     }
 
     .elig-eyebrow {
       font-family: var(--font-serif);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.14em;
       color: var(--navy);
       text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
     .title-rule-wrap {
@@ -397,7 +393,7 @@
       gap: 18px;
       width: 100%;
       max-width: 560px;
-      margin: 2px 0 8px;
+      margin-bottom: 18px;
     }
 
     .title-rule-wrap::before,
@@ -407,7 +403,6 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold));
     }
-
     .title-rule-wrap::after {
       background: linear-gradient(90deg, var(--gold), transparent);
     }
@@ -416,38 +411,41 @@
       font-family: var(--font-serif);
       font-size: 31px;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.085em;
       color: var(--navy);
-      line-height: 1;
+      line-height: 1.05;
+      white-space: nowrap;
     }
 
     .elig-congrats {
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 700;
       color: var(--navy-deep);
+      margin-bottom: 7px;
     }
 
     .elig-copy {
-      font-size: 14.5px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.55;
       color: #2B333F;
-      max-width: 580px;
+      max-width: 560px;
+      margin-bottom: 18px;
     }
 
     .elig-dates {
-      margin-top: 6px;
-      padding: 13px 26px;
+      padding: 13px 32px;
       background: #FFFFFF;
-      border: 1px solid rgba(184, 155, 94, 0.65);
+      border: 1px solid rgba(184, 155, 94, 0.72);
       border-left: 3.5px solid var(--navy);
       border-right: 3.5px solid var(--navy);
       border-radius: 3px;
-      font-size: 14px;
-      line-height: 1.7;
+      font-size: 13.5px;
+      line-height: 1.72;
       color: var(--ink);
       min-width: 470px;
       max-width: 100%;
       box-shadow: inset 0 1px 4px rgba(22, 43, 77, 0.04);
+      margin-bottom: 22px;
     }
 
     .elig-dates strong {
@@ -460,24 +458,21 @@
       align-items: center;
       justify-content: center;
       gap: 20px;
-      margin-top: 18px;
     }
 
     .portal-btn {
-      min-width: 174px;
-      padding: 11px 28px;
+      min-width: 168px;
+      padding: 10.5px 28px;
       border-radius: 4px;
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
       cursor: pointer;
       transition: transform 0.14s ease;
     }
 
-    .portal-btn:hover {
-      transform: translateY(-1px);
-    }
+    .portal-btn:hover { transform: translateY(-1px); }
 
     .portal-btn.confirm {
       background: linear-gradient(180deg, #1B355F 0%, var(--navy-deep) 100%);
@@ -497,50 +492,53 @@
     .ticket-body {
       position: relative;
       z-index: 2;
-      flex: 1;
+      flex: 1 1 0%;
+      min-height: 0;
       display: grid;
       grid-template-columns: 3fr 1fr;
-      min-height: 0;
+      overflow: hidden;
     }
 
     .ticket-main {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      border-right: 2px dashed rgba(22, 43, 77, 0.34);
+      min-height: 0;
+      border-right: 1.8px dashed rgba(22, 43, 77, 0.34);
       position: relative;
     }
 
+    /* Subtle punch notches cleanly inside ticket-body */
     .ticket-main::before,
     .ticket-main::after {
       content: "";
       position: absolute;
-      right: -9px;
-      width: 16px;
-      height: 16px;
+      right: -8px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--ivory);
-      border: 1px solid rgba(22, 43, 77, 0.26);
+      background: #EAE7DF;
+      border: 1px solid rgba(22, 43, 77, 0.3);
       z-index: 6;
     }
-    .ticket-main::before { top: -9px; }
-    .ticket-main::after { bottom: -9px; }
+    .ticket-main::before { top: -8px; }
+    .ticket-main::after { bottom: -8px; }
 
     .ticket-content {
-      flex: 1;
+      flex: 1 1 0%;
+      min-height: 0;
       display: flex;
       align-items: center;
-      gap: 24px;
-      padding: 20px 26px;
+      gap: 22px;
+      padding: 18px 24px;
     }
 
     .photo-box {
-      width: 122px;
-      height: 158px;
+      width: 118px;
+      height: 154px;
       flex-shrink: 0;
       background: #EFECE4;
       border: 1.5px solid var(--navy);
-      outline: 1px solid rgba(184, 155, 94, 0.7);
+      outline: 1px solid rgba(184, 155, 94, 0.72);
       outline-offset: 3px;
       display: flex;
       flex-direction: column;
@@ -578,22 +576,20 @@
     .fields-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .fields-table td {
-      padding: 8px 6px;
+      padding: 7.5px 6px;
       border-bottom: 1px solid rgba(22, 43, 77, 0.09);
       vertical-align: middle;
     }
 
-    .fields-table tr:last-child td {
-      border-bottom: none;
-    }
+    .fields-table tr:last-child td { border-bottom: none; }
 
     .fields-table .f-label {
-      width: 136px;
-      font-size: 10.5px;
+      width: 122px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -611,7 +607,7 @@
     }
 
     .fields-table .f-val.candidate {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
     }
 
@@ -619,7 +615,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 3.5px 11px;
       border-radius: 99px;
       font-size: 11px;
       font-weight: 700;
@@ -650,15 +646,23 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-evenly;
-      padding: 18px 14px;
+      justify-content: space-between;
+      padding: 22px 14px 14px;
       background: rgba(22, 43, 77, 0.025);
-      gap: 10px;
+      min-height: 0;
+    }
+
+    .stub-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
     }
 
     .qr-wrap {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       background: #fff;
       padding: 6px;
       border: 1px solid rgba(22, 43, 77, 0.22);
@@ -679,16 +683,16 @@
 
     .barcode-wrap svg {
       width: 100%;
-      height: 40px;
+      height: 36px;
       display: block;
     }
 
     .barcode-text {
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
+      font-size: 9px;
+      letter-spacing: 0.13em;
       color: var(--ink);
-      margin-top: 3px;
+      margin-top: 2px;
       font-weight: 600;
     }
 
@@ -696,39 +700,30 @@
       display: inline-block;
       font-family: var(--font-serif);
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       border-style: double;
       border-width: 4px;
       border-radius: 4px;
-      padding: 4px 12px;
+      padding: 4px 11px;
       user-select: none;
-      mix-blend-mode: multiply;
-      -webkit-mask-image:
-        radial-gradient(circle at 18% 22%, rgba(0,0,0,0.45) 0 1px, #000 1.8px),
-        radial-gradient(circle at 72% 68%, rgba(0,0,0,0.5) 0 1.2px, #000 2px),
-        radial-gradient(circle at 46% 48%, rgba(0,0,0,0.6) 0 1px, #000 2.2px);
-      mask-image:
-        radial-gradient(circle at 18% 22%, rgba(0,0,0,0.45) 0 1px, #000 1.8px),
-        radial-gradient(circle at 72% 68%, rgba(0,0,0,0.5) 0 1.2px, #000 2px),
-        radial-gradient(circle at 46% 48%, rgba(0,0,0,0.6) 0 1px, #000 2.2px);
     }
 
     .ink-stamp.confirmed {
       color: rgba(23, 102, 69, 0.88);
       border-color: rgba(23, 102, 69, 0.88);
-      font-size: 13px;
+      font-size: 12px;
       transform: rotate(-7deg);
-      box-shadow: inset 0 0 0 1px rgba(23, 102, 69, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(23, 102, 69, 0.22);
     }
 
     .ink-stamp.expired {
-      color: rgba(142, 36, 48, 0.84);
-      border-color: rgba(142, 36, 48, 0.84);
-      font-size: 21px;
+      color: rgba(142, 36, 48, 0.85);
+      border-color: rgba(142, 36, 48, 0.85);
+      font-size: 20px;
       padding: 6px 22px;
       transform: rotate(-9deg);
-      box-shadow: inset 0 0 0 1px rgba(142, 36, 48, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(142, 36, 48, 0.2);
     }
 
     .signature-block {
@@ -740,18 +735,18 @@
     }
 
     .signature-block svg {
-      height: 28px;
+      height: 26px;
       width: auto;
       display: block;
     }
 
     .sig-line {
       width: 100%;
-      max-width: 142px;
+      max-width: 140px;
       border-top: 1px solid rgba(22, 43, 77, 0.45);
       padding-top: 3px;
       text-align: center;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -762,12 +757,13 @@
     .expired-body {
       position: relative;
       z-index: 2;
-      flex: 1;
+      flex: 1 1 0%;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 28px 42px 22px;
-      gap: 18px;
+      justify-content: center;
+      padding: 22px 44px;
+      gap: 22px;
     }
 
     .summary-box {
@@ -775,12 +771,12 @@
       border: 1px solid #C8CFD8;
       border-left: 4px solid var(--burgundy);
       border-radius: 3px;
-      padding: 16px 24px;
+      padding: 14px 24px;
       box-shadow: inset 0 1px 4px rgba(14, 30, 56, 0.04);
     }
 
     .summary-box .fields-table .f-label {
-      width: 158px;
+      width: 152px;
     }
 
     .gold-divider {
@@ -791,10 +787,10 @@
 
     .expired-message {
       text-align: center;
-      font-size: 16px;
-      line-height: 1.75;
+      font-size: 15.5px;
+      line-height: 1.72;
       color: #2B333F;
-      padding: 4px 16px;
+      padding: 0 16px;
     }
 
     .expired-message strong {
@@ -807,8 +803,7 @@
       align-items: flex-end;
       justify-content: flex-end;
       gap: 36px;
-      padding-top: 8px;
-      padding-right: 10px;
+      padding-right: 12px;
     }
 
     .expired-signoff .signature-block {
@@ -822,46 +817,36 @@
       cursor: text;
     }
 
-    /* ================= MOBILE PREVIEW ONLY ================= */
+    /* ================= PHONE PREVIEW ONLY (< 720px) ================= */
     @media screen and (max-width: 720px) {
       .doc-card {
         aspect-ratio: auto;
+        padding: 5px;
+      }
+      .doc-inner {
+        position: relative;
+        inset: auto;
       }
       .doc-header {
         flex-direction: column;
         align-items: flex-start;
       }
-      .ref-meta {
-        text-align: left;
-      }
-      .ticket-body {
-        grid-template-columns: 1fr;
-      }
+      .ref-meta { text-align: left; }
+      .ticket-body { grid-template-columns: 1fr; }
       .ticket-main {
         border-right: none;
-        border-bottom: 2px dashed rgba(22, 43, 77, 0.34);
+        border-bottom: 1.8px dashed rgba(22, 43, 77, 0.34);
       }
-      .ticket-main::before,
-      .ticket-main::after {
-        display: none;
-      }
+      .ticket-main::before, .ticket-main::after { display: none; }
       .ticket-content {
         flex-direction: column;
         align-items: flex-start;
       }
-      .elig-dates {
-        min-width: 0;
-        width: 100%;
-      }
-      .elig-body,
-      .expired-body {
-        padding: 20px;
-      }
-      .expired-signoff {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 16px;
-      }
+      .ticket-stub { gap: 16px; }
+      .elig-dates { min-width: 0; width: 100%; padding: 12px 16px; }
+      .elig-main-title { font-size: 24px; }
+      .elig-body, .expired-body { padding: 20px; }
+      .expired-signoff { flex-direction: column; align-items: flex-end; gap: 16px; }
     }
 
     /* ================= PRINT: A4 PORTRAIT + A5 LANDSCAPE ================= */
@@ -897,24 +882,21 @@
         padding: 0 !important;
       }
 
-      /* Default: 2 × A5 Landscape stacked per A4 Portrait sheet */
+      /* 2 × A5 Landscape stacked per A4 Portrait */
       .doc-wrapper {
         display: flex !important;
         width: 210mm !important;
-        height: 148.2mm !important;
+        height: 147.8mm !important;
         margin: 0 !important;
         padding: 0 !important;
         align-items: center !important;
         justify-content: center !important;
         break-inside: avoid;
         page-break-inside: avoid;
-        position: relative;
-        border-bottom: none;
       }
 
-      /* Subtle fold/cut line between Top A5 & Bottom A5 */
       body.print-a5-2up .doc-wrapper.is-top-slot {
-        border-bottom: 0.3mm dashed rgba(22, 43, 77, 0.32);
+        border-bottom: 0.3mm dashed rgba(22, 43, 77, 0.35);
       }
 
       body.print-a5-2up .doc-wrapper.page-break-after {
@@ -922,11 +904,10 @@
         page-break-after: always;
       }
 
-      /* Optional: 1 × A5 Landscape centered per A4 Portrait sheet */
+      /* 1 × A5 Landscape centered per A4 Portrait */
       body.print-a5-1up .doc-wrapper {
         height: 296mm !important;
       }
-
       body.print-a5-1up .doc-wrapper.page-break-after {
         break-after: page;
         page-break-after: always;
@@ -948,17 +929,18 @@
         border: 0.35mm dashed rgba(22, 43, 77, 0.55) !important;
       }
 
-      /* Printer-safe A5 Landscape (6mm side, 4mm top/bottom inside 210×148mm) */
+      /* Safe A5 Landscape (exact √2 ratio inside 210×148mm) */
       .doc-card {
-        width: 198mm !important;
-        height: 140mm !important;
+        position: relative !important;
+        width: 196mm !important;
+        height: 138mm !important;
         max-width: none !important;
         aspect-ratio: auto !important;
         box-shadow: none !important;
         flex-shrink: 0 !important;
+        padding: 0 !important;
       }
 
-      /* Toggle for borderless / exact 210×148mm PDF */
       body.exact-a5 .doc-card {
         width: 210mm !important;
         height: 148mm !important;
@@ -969,43 +951,55 @@
         border: none !important;
       }
 
-      /* Ensure crisp compact proportions inside printed A5 card */
-      .doc-header { padding: 4mm 6.5mm !important; }
-      .crest-slot { width: 13mm !important; height: 13mm !important; }
-      .brand-title { font-size: 14.5pt !important; }
-      .brand-title.ticket-title { font-size: 12.5pt !important; }
-      .brand-subtitle { font-size: 7.8pt !important; }
-      .ref-meta { font-size: 7.5pt !important; }
-      .doc-footer { padding: 2.6mm 6.5mm !important; font-size: 7.2pt !important; }
+      .doc-inner {
+        position: absolute !important;
+        inset: 1.5mm !important;
+      }
 
-      .elig-body { padding: 5mm 11mm 4mm !important; gap: 2.8mm !important; }
-      .elig-eyebrow { font-size: 9pt !important; }
-      .elig-main-title { font-size: 22pt !important; }
-      .elig-congrats { font-size: 14.5pt !important; }
-      .elig-copy { font-size: 10.5pt !important; }
-      .elig-dates { padding: 3.5mm 7mm !important; font-size: 10pt !important; min-width: 120mm !important; }
-      .portal-actions { margin-top: 4.5mm !important; gap: 5.5mm !important; }
-      .portal-btn { min-width: 44mm !important; padding: 3mm 7mm !important; font-size: 9.5pt !important; }
+      .ticket-main::before,
+      .ticket-main::after {
+        background: #FFFFFF !important;
+      }
 
-      .ticket-content { padding: 5mm 6.5mm !important; gap: 6.5mm !important; }
-      .photo-box { width: 32mm !important; height: 42mm !important; }
-      .fields-table { font-size: 9.8pt !important; }
-      .fields-table td { padding: 2.1mm 1.5mm !important; }
-      .fields-table .f-label { width: 36mm !important; font-size: 7.5pt !important; }
-      .fields-table .f-val.candidate { font-size: 12.5pt !important; }
-      .status-pill { font-size: 8pt !important; padding: 1mm 3mm !important; }
-      .ticket-stub { padding: 4.5mm 3.5mm !important; gap: 2.5mm !important; }
-      .qr-wrap { width: 25mm !important; height: 25mm !important; padding: 1.5mm !important; }
-      .barcode-wrap svg { height: 10.5mm !important; }
-      .barcode-text { font-size: 7pt !important; }
-      .ink-stamp.confirmed { font-size: 9.5pt !important; padding: 1mm 3mm !important; }
-      .signature-block svg { height: 7.5mm !important; }
-      .sig-line { font-size: 6.5pt !important; }
+      /* Exact balanced typography inside printed 196×138mm */
+      .doc-header { padding: 3.6mm 6.2mm !important; }
+      .crest-slot { width: 12.2mm !important; height: 12.2mm !important; }
+      .brand-title { font-size: 14pt !important; }
+      .brand-title.ticket-title { font-size: 11.8pt !important; }
+      .brand-subtitle { font-size: 7.5pt !important; }
+      .ref-meta { font-size: 7.2pt !important; }
+      .doc-footer { padding: 2.2mm 6.2mm !important; font-size: 7.2pt !important; }
 
-      .expired-body { padding: 7mm 11mm 5.5mm !important; gap: 4.5mm !important; }
-      .summary-box { padding: 4mm 6mm !important; }
-      .expired-message { font-size: 11.5pt !important; line-height: 1.75 !important; }
-      .ink-stamp.expired { font-size: 16pt !important; padding: 1.8mm 5.5mm !important; }
+      .elig-body { padding: 4mm 10mm !important; }
+      .elig-eyebrow { font-size: 8.8pt !important; margin-bottom: 2.5mm !important; }
+      .title-rule-wrap { margin-bottom: 4.5mm !important; }
+      .elig-main-title { font-size: 21.5pt !important; }
+      .elig-congrats { font-size: 14pt !important; margin-bottom: 1.8mm !important; }
+      .elig-copy { font-size: 10pt !important; margin-bottom: 4.5mm !important; }
+      .elig-dates { padding: 3.4mm 8mm !important; font-size: 9.8pt !important; min-width: 118mm !important; margin-bottom: 5.5mm !important; }
+      .portal-actions { gap: 5mm !important; }
+      .portal-btn { min-width: 42mm !important; padding: 2.8mm 7mm !important; font-size: 9pt !important; }
+
+      .ticket-content { padding: 4.5mm 6mm !important; gap: 5.8mm !important; }
+      .photo-box { width: 31mm !important; height: 40.5mm !important; }
+      .fields-table { font-size: 9.4pt !important; }
+      .fields-table td { padding: 2mm 1.5mm !important; }
+      .fields-table .f-label { width: 32mm !important; font-size: 7.2pt !important; }
+      .fields-table .f-val.candidate { font-size: 12pt !important; }
+      .status-pill { font-size: 7.8pt !important; padding: 1mm 2.8mm !important; }
+      .ticket-stub { padding: 5.5mm 3.5mm 3.5mm !important; }
+      .stub-top { gap: 3mm !important; }
+      .qr-wrap { width: 24mm !important; height: 24mm !important; padding: 1.5mm !important; }
+      .barcode-wrap svg { height: 9.5mm !important; }
+      .barcode-text { font-size: 6.8pt !important; }
+      .ink-stamp.confirmed { font-size: 8.8pt !important; padding: 1mm 2.8mm !important; border-width: 3px !important; }
+      .signature-block svg { height: 7mm !important; }
+      .sig-line { font-size: 6.2pt !important; }
+
+      .expired-body { padding: 5.5mm 11mm !important; gap: 5.5mm !important; }
+      .summary-box { padding: 3.5mm 6mm !important; }
+      .expired-message { font-size: 11pt !important; line-height: 1.72 !important; }
+      .ink-stamp.expired { font-size: 15pt !important; padding: 1.6mm 5.5mm !important; }
       .expired-signoff { gap: 9mm !important; }
     }
   </style>
@@ -1035,7 +1029,7 @@
         <button class="btn" id="mode1Up" title="1 A5 Landscape card per A4 Portrait page">A5: 1/A4</button>
       </div>
 
-      <button class="btn" id="exactBtn" title="Switch between printer-safe (198×140mm) and exact full A5 (210×148mm)">Exact 210×148</button>
+      <button class="btn" id="exactBtn" title="Switch between printer-safe (196×138mm) and exact full A5 (210×148mm)">Exact 210×148</button>
       <button class="btn" id="uploadPhotoBtn" title="Upload portrait for Admission Ticket">📷 Photo</button>
       <input type="file" id="photoInput" accept="image/*" hidden />
       <button class="btn" id="editBtn" title="Edit document text live">✎ Edit</button>
@@ -1058,9 +1052,9 @@
       <div class="cut-frame">
         <article class="doc-card">
           <div class="doc-inner">
+            <div class="bg-layer" aria-hidden="true"><div class="security-watermark"></div></div>
             <div class="corner tl"></div><div class="corner tr"></div>
             <div class="corner bl"></div><div class="corner br"></div>
-            <div class="security-watermark" aria-hidden="true"></div>
 
             <div class="doc-header">
               <div class="brand-lockup">
@@ -1109,9 +1103,9 @@
       <div class="cut-frame">
         <article class="doc-card">
           <div class="doc-inner">
+            <div class="bg-layer" aria-hidden="true"><div class="security-watermark"></div></div>
             <div class="corner tl"></div><div class="corner tr"></div>
             <div class="corner bl"></div><div class="corner br"></div>
-            <div class="security-watermark" aria-hidden="true"></div>
 
             <div class="doc-header">
               <div class="brand-lockup">
@@ -1172,17 +1166,18 @@
                   </table>
                 </div>
 
-                <div class="doc-footer editable" style="text-align:left; padding-left:24px;">
+                <div class="doc-footer editable" style="text-align:left;">
                   Please bring this ticket and a valid student ID to the examination hall.
                 </div>
               </div>
 
               <aside class="ticket-stub">
-                <div class="qr-wrap" id="qrSlot" aria-label="Verification QR Code"></div>
-
-                <div class="barcode-wrap">
-                  <div id="barcodeSlot" aria-label="Seat Barcode"></div>
-                  <div class="barcode-text editable">G-2025-104</div>
+                <div class="stub-top">
+                  <div class="qr-wrap" id="qrSlot" aria-label="Verification QR Code"></div>
+                  <div class="barcode-wrap">
+                    <div id="barcodeSlot" aria-label="Seat Barcode"></div>
+                    <div class="barcode-text editable">G-2025-104</div>
+                  </div>
                 </div>
 
                 <div class="ink-stamp confirmed">CONFIRMED</div>
@@ -1204,9 +1199,9 @@
       <div class="cut-frame">
         <article class="doc-card">
           <div class="doc-inner">
+            <div class="bg-layer" aria-hidden="true"><div class="security-watermark"></div></div>
             <div class="corner tl"></div><div class="corner tr"></div>
             <div class="corner bl"></div><div class="corner br"></div>
-            <div class="security-watermark" aria-hidden="true"></div>
 
             <div class="doc-header">
               <div class="brand-lockup">
@@ -1395,7 +1390,7 @@
     }
     document.getElementById("qrSlot").innerHTML = renderQR("GEPA|G-2025-104|GENEVIEVE-STERLING|CONFIRMED");
 
-    /* ========= 6. PRINT PAGINATION HELPER (A5 Landscape on A4 Portrait) ========= */
+    /* ========= 6. PRINT PAGINATION HELPER ========= */
     let printMode = "2up";
 
     function updatePrintBreaks() {
